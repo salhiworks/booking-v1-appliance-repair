@@ -418,7 +418,7 @@ export function Machine({ kind, scale = 0.6 }: { kind: ApplianceKind; scale?: nu
       viewBox={`${x} ${y} ${w} ${h}`}
       width={Math.round(w * scale)}
       height={Math.round(h * scale)}
-      className="art block max-w-full overflow-visible"
+      className="art block h-auto max-w-full overflow-visible"
       aria-hidden="true"
       focusable="false"
     >
