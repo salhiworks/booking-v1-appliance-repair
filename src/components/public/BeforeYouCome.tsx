@@ -23,16 +23,16 @@ const STEPS = [
 export function BeforeYouCome() {
   return (
     <section id="before" aria-labelledby="before-title" className="scroll-mt-[65px] bg-band">
-      <div className="wrap grid grid-cols-1 gap-x-10 gap-y-10 py-16 sm:py-20 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-x-20 lg:py-24">
+      <div className="wrap grid grid-cols-1 gap-x-10 gap-y-10 py-16 sm:py-20 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-x-20 lg:py-24">
         <img
           src={images.laundry.src}
           srcSet={images.laundry.srcSet}
-          sizes="(min-width: 1216px) 440px, (min-width: 768px) 38vw, 92vw"
+          sizes="(min-width: 1024px) 800px, 92vw"
           width={1080}
           height={900}
           alt={images.laundry.alt}
           loading="lazy"
-          className="order-last aspect-[6/5] w-full self-stretch rounded-xl object-cover object-right md:order-none md:aspect-auto md:h-full"
+          className="order-last aspect-[6/5] w-full self-stretch rounded-xl object-cover object-right sm:aspect-[2/1] lg:order-none lg:aspect-auto lg:h-full"
         />
         <div>
           <h2 id="before-title" className="title">

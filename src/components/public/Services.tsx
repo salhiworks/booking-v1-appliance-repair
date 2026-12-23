@@ -52,15 +52,13 @@ export function Services() {
             {services.map((s) => (
               <li key={s.id} className="manual-page opens">
                 <div className="manual-figure">
-                  <div className="self-end">
+                  <h3 className="manual-name">
+                    <ServiceName name={s.name} />
+                  </h3>
+                  <div className="manual-machine">
                     <Machine kind={applianceKind(s.name)} />
                   </div>
-                  <div className="min-w-0 pb-6">
-                    <h3 className="text-balance break-words text-[24px] leading-[1.1] sm:text-[28px]">
-                      <ServiceName name={s.name} />
-                    </h3>
-                    {s.description && <p className="mt-2 text-pretty break-words text-[16px] leading-[1.5] text-ink-muted">{s.description}</p>}
-                  </div>
+                  <p className="manual-text">{s.description}</p>
                 </div>
                 <div className="manual-line">
                   <p className="tnum flex flex-wrap items-baseline gap-x-5">

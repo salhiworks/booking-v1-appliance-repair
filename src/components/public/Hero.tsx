@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="scroll-mt-24">
       <div className="wrap pb-7 pt-9 text-center sm:pb-9 sm:pt-12 lg:pt-14">
-        <h1 id="hero-title" className="text-balance text-[clamp(2.375rem,10.6vw,3.25rem)] leading-[1.02] md:text-[60px] lg:text-[80px]">
+        <h1 id="hero-title" className="text-balance text-[clamp(2.125rem,10.6vw,3.25rem)] leading-[1.02] md:text-[60px] lg:text-[80px]">
           Which appliance needs repair?
         </h1>
         <p className="mx-auto mt-4 max-w-[38rem] text-pretty text-[17px] text-ink-muted sm:text-[19px]">

@@ -18,8 +18,8 @@ export function Location() {
   const marks = Math.max(12, Math.ceil(Math.max(0, ...days.map((d) => hoursOf(d.from, d.to)))))
 
   return (
-    <section id="location" aria-labelledby="location-title" className="scroll-mt-[65px]">
-      <div className="wrap py-16 sm:py-20 lg:py-24">
+    <section id="location" aria-labelledby="location-title" className="scroll-mt-[121px]">
+      <div className="wrap pb-16 sm:pb-20 lg:pb-24">
         <h2 id="location-title" className="title">
           Hours and location
         </h2>
@@ -64,7 +64,15 @@ export function Location() {
                 <li key={d.dow} className="range-day">
                   <Knob hours={hoursOf(d.from, d.to)} marks={marks} today={d.isToday} className="range-knob" />
                   <span className="range-name">{d.name}</span>
-                  <span className={`range-hours tnum ${d.open ? 'text-ink' : 'text-ink-muted'}`}>{d.open ? `${d.opens} – ${d.closes}` : 'Closed'}</span>
+                  <span className={`range-hours tnum ${d.open ? 'text-ink' : 'text-ink-muted'}`}>
+                    {d.open ? (
+                      <>
+                        <span className="whitespace-nowrap">{d.opens} –</span> <span className="whitespace-nowrap">{d.closes}</span>
+                      </>
+                    ) : (
+                      'Closed'
+                    )}
+                  </span>
                   {d.isToday && <span className="range-today">Today</span>}
                 </li>
               ))}
