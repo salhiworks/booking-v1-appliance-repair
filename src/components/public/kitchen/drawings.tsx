@@ -221,16 +221,16 @@ const MACHINE: Record<ApplianceKind, ReactNode> = {
   ),
 }
 
-/** The part of the drawing that is only the machine, cut close, for the pages of visits. */
+/** The part of the drawing that is only the shut machine, for the pages of visits; an open door may reach outside it. */
 const CUT: Record<ApplianceKind, [x: number, y: number, w: number, h: number]> = {
-  fridge: [20, 58, 180, 282],
+  fridge: [42, 58, 158, 282],
   range: [42, 144, 156, 196],
   microwave: [46, 98, 148, 82],
-  dishwasher: [32, 186, 176, 154],
+  dishwasher: [42, 186, 158, 154],
   washer: [42, 176, 156, 164],
   dryer: [42, 144, 156, 196],
-  pair: [16, 184, 208, 156],
-  other: [68, 100, 104, 80],
+  pair: [18, 184, 204, 156],
+  other: [70, 100, 100, 80],
 }
 
 const COUNTER = <rect className="w" x="1" y="180" width="238" height="8" rx="2" />

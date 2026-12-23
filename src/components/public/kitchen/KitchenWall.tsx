@@ -60,8 +60,12 @@ export function KitchenWall() {
               <span className="kw-facts tnum">
                 <span className="sr-only">, </span>
                 <span className="whitespace-nowrap">{s.duration_minutes} min</span>
-                <span className="sr-only">, </span>
-                {formatFee(s.price) && <span className="whitespace-nowrap font-medium text-ink">{formatFee(s.price)}</span>}
+                {formatFee(s.price) && (
+                  <span className="whitespace-nowrap font-medium text-ink">
+                    <span className="sr-only">, </span>
+                    {formatFee(s.price)}
+                  </span>
+                )}
                 <span className="sr-only">. Choose a time.</span>
               </span>
             </span>

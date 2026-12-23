@@ -32,7 +32,7 @@ export function BeforeYouCome() {
           height={900}
           alt={images.laundry.alt}
           loading="lazy"
-          className="order-last aspect-[6/5] w-full self-stretch rounded-xl object-cover object-right sm:aspect-[2/1] lg:order-none lg:aspect-auto lg:h-full"
+          className="order-last aspect-[6/5] w-full self-stretch rounded-xl object-cover object-right sm:aspect-[2/1] sm:object-[right_18%] lg:order-none lg:aspect-auto lg:h-full lg:object-right"
         />
         <div>
           <h2 id="before-title" className="title">

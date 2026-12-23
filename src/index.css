@@ -129,11 +129,11 @@ html.dash {
   /* The range front: knobs for the week, a photo in the oven window. */
   .range-front { @apply overflow-hidden rounded-[20px] border-2 border-primary bg-paper; }
   .range-panel { @apply flex flex-col divide-y divide-line px-5 py-3 sm:px-8 md:grid md:grid-cols-7 md:divide-y-0 md:px-3 md:pb-6 md:pt-7 lg:px-6 lg:pb-7 lg:pt-8; }
-  .range-day { @apply grid items-center gap-x-4 py-2.5; grid-template: 'knob name today' auto 'knob hours today' auto / auto 1fr auto; }
+  .range-day { @apply grid items-center gap-x-4 py-2.5; grid-template: 'knob name today' auto 'knob hours hours' auto / auto 1fr auto; }
   .range-knob { grid-area: knob; @apply h-14 w-14 md:h-[76px] md:w-[76px] lg:h-[92px] lg:w-[92px]; }
   .range-name { grid-area: name; @apply self-end text-[17px] font-medium leading-[1.4] text-ink md:text-[15px] lg:text-[16px]; }
   .range-hours { grid-area: hours; @apply self-start text-[16px] leading-[1.4] md:text-[14px]; }
-  .range-today { grid-area: today; @apply text-[15px] font-semibold text-link; }
+  .range-today { grid-area: today; @apply self-end text-[15px] font-semibold text-link; }
   .range-door { @apply border-t-2 border-primary p-4 sm:p-6 lg:px-10 lg:pb-10 lg:pt-6; }
   .range-handle { @apply mx-auto mb-4 block h-4 w-3/5 rounded-full border-2 border-primary bg-band sm:mb-6 lg:h-5; }
   .range-window { @apply block aspect-[4/3] w-full rounded-xl border-2 border-primary object-cover sm:aspect-[2/1] lg:aspect-[9/4]; }
