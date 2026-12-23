@@ -20,14 +20,12 @@ export function Location() {
   return (
     <section id="location" aria-labelledby="location-title" className="scroll-mt-[65px]">
       <div className="wrap py-16 sm:py-20 lg:py-24">
-        <div className="grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end">
-          <div>
-            <h2 id="location-title" className="title">
-              Hours and location
-            </h2>
-            <p className="mt-4 max-w-[26rem] text-pretty text-[17px] text-ink-muted">Visits happen at your home, inside these hours. This is where the office is.</p>
-          </div>
-          <address className="grid grid-cols-1 gap-x-10 gap-y-3 not-italic sm:grid-cols-2 lg:justify-self-end">
+        <h2 id="location-title" className="title">
+          Hours and location
+        </h2>
+        <div className="mt-4 grid grid-cols-1 gap-x-10 gap-y-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <p className="max-w-[26rem] text-pretty text-[17px] text-ink-muted">Visits happen at your home, inside these hours. The office takes calls and plans the visits.</p>
+          <address className="grid grid-cols-1 gap-x-10 gap-y-3 not-italic sm:grid-cols-[repeat(2,auto)] sm:justify-start lg:justify-end">
             {address && (
               <div>
                 <p className="max-w-[20rem] text-pretty break-words text-[17px]">{address}</p>
@@ -64,14 +62,10 @@ export function Location() {
             <ul className="range-panel" aria-label="Opening hours, Monday to Sunday, in the business’s local time">
               {days.map((d) => (
                 <li key={d.dow} className="range-day">
-                  <Knob hours={hoursOf(d.from, d.to)} marks={marks} today={d.isToday} className="h-14 w-14 shrink-0 lg:h-[92px] lg:w-[92px]" />
-                  <span className="min-w-0 text-[17px] font-medium text-ink lg:mt-3 lg:text-[16px]">
-                    {d.name}
-                    {d.isToday && <span className="ml-2 font-semibold text-link">Today</span>}
-                  </span>
-                  <span className={`tnum ml-auto text-[16px] lg:ml-0 lg:text-[14px] ${d.open ? 'text-ink' : 'text-ink-muted'}`}>
-                    {d.open ? `${d.opens} – ${d.closes}` : 'Closed'}
-                  </span>
+                  <Knob hours={hoursOf(d.from, d.to)} marks={marks} today={d.isToday} className="range-knob" />
+                  <span className="range-name">{d.name}</span>
+                  <span className={`range-hours tnum ${d.open ? 'text-ink' : 'text-ink-muted'}`}>{d.open ? `${d.opens} – ${d.closes}` : 'Closed'}</span>
+                  {d.isToday && <span className="range-today">Today</span>}
                 </li>
               ))}
             </ul>

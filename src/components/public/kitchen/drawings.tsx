@@ -278,7 +278,7 @@ const AROUND: Record<ApplianceKind, { behind?: ReactNode; front?: ReactNode }> =
         {SIDES}
         <rect className="w" x="1" y="180" width="43" height="8" rx="2" />
         <rect className="w" x="196" y="180" width="43" height="8" rx="2" />
-        <path className="w" d="M100-4h40v40h-40z" />
+        <path className="w" d="M100-20h40v56h-40z" />
         <path className="w" d="M100 36h40l46 40H54z" />
         <rect className="w" x="50" y="76" width="140" height="12" rx="3" />
         <path className="fine" d="M100 26h40" />
@@ -299,7 +299,7 @@ const AROUND: Record<ApplianceKind, { behind?: ReactNode; front?: ReactNode }> =
       <>
         {BASE}
         {COUNTER}
-        <path d="M44-4v70h152V-4M120-4v70" />
+        <path d="M44-20v86h152v-86M120-20v86" />
         <circle className="s" cx="110" cy="50" r="3" />
         <circle className="s" cx="130" cy="50" r="3" />
       </>
@@ -370,7 +370,7 @@ const AROUND: Record<ApplianceKind, { behind?: ReactNode; front?: ReactNode }> =
     behind: (
       <>
         <rect className="w" x="8" y="180" width="224" height="8" rx="2" />
-        <path d="M120-4v34" />
+        <path d="M120-20v50" />
         <path className="y" d="M110 66a10 9 0 0 0 20 0z" />
         <path className="w" d="M82 66c0-24 17-36 38-36s38 12 38 36z" />
         <circle className="y" cx="64" cy="147" r="10" />
@@ -402,7 +402,7 @@ const AROUND: Record<ApplianceKind, { behind?: ReactNode; front?: ReactNode }> =
 export function Bay({ kind }: { kind: ApplianceKind }) {
   const { behind, front } = AROUND[kind]
   return (
-    <svg viewBox="0 0 240 341" className="art block h-auto w-full" aria-hidden="true" focusable="false">
+    <svg viewBox="0 -13 240 354" className="art block h-auto w-full" aria-hidden="true" focusable="false">
       {behind}
       {MACHINE[kind]}
       {front}

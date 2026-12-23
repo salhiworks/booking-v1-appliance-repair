@@ -108,8 +108,8 @@ html.dash {
   /* The kitchen wall. The butter wall, the floor line and the checked floor run across the whole screen. */
   .kw { @apply relative isolate mx-auto flex max-w-[90rem] flex-wrap justify-center px-2 md:px-4 lg:px-8; }
   .kw-bay { width: calc(100% / var(--phone)); @apply max-w-[15rem]; }
-  .kw-button { @apply block h-full w-full rounded-xl text-center; outline-offset: -4px !important; }
-  .kw-art, .kw-name { @apply relative block; }
+  .kw-button { @apply flex h-full w-full flex-col justify-start rounded-xl text-center; outline-offset: -4px !important; }
+  .kw-art, .kw-name { @apply relative block w-full; }
   .kw-art::before, .kw-name::before { content: ''; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: 0; }
   .kw-art::before { bottom: 0; background: rgb(var(--butter)); border-bottom: 2px solid rgb(var(--primary)); }
   .kw-name::before, .floor { height: 16px; background: repeating-conic-gradient(rgb(var(--band)) 0 25%, rgb(var(--paper)) 0 50%) 0 0 / 16px 16px; }
@@ -126,9 +126,13 @@ html.dash {
   /* The range front: knobs for the week, a photo in the oven window. */
   .range-front { @apply overflow-hidden rounded-[20px] border-2 border-primary bg-paper; }
   .range-panel { @apply flex flex-col divide-y divide-line px-5 py-3 sm:px-8 lg:grid lg:grid-cols-7 lg:divide-y-0 lg:px-6 lg:pb-7 lg:pt-8; }
-  .range-day { @apply flex items-center gap-4 py-2.5 lg:flex-col lg:gap-0 lg:py-0 lg:text-center; }
+  .range-day { @apply grid items-center gap-x-4 py-2.5; grid-template: 'knob name today' auto 'knob hours today' auto / auto 1fr auto; }
+  .range-knob { grid-area: knob; @apply h-14 w-14 lg:h-[92px] lg:w-[92px]; }
+  .range-name { grid-area: name; @apply self-end text-[17px] font-medium leading-[1.4] text-ink lg:text-[16px]; }
+  .range-hours { grid-area: hours; @apply self-start whitespace-nowrap text-[16px] leading-[1.4] lg:text-[14px]; }
+  .range-today { grid-area: today; @apply text-[15px] font-semibold text-link; }
   .range-door { @apply border-t-2 border-primary p-4 sm:p-6 lg:px-10 lg:pb-10 lg:pt-6; }
-  .range-handle { @apply mx-auto mb-4 block h-3.5 w-3/5 rounded-full border-2 border-primary bg-paper sm:mb-6 lg:h-4; }
+  .range-handle { @apply mx-auto mb-4 block h-4 w-3/5 rounded-full border-2 border-primary bg-band sm:mb-6 lg:h-5; }
   .range-window { @apply block aspect-[4/3] w-full rounded-xl border-2 border-primary object-cover sm:aspect-[2/1] lg:aspect-[9/4]; }
 
   /* The booking flow. */
@@ -175,6 +179,15 @@ html.dash {
   .manual-page:nth-child(-n + 2) { border-top-width: 0; }
   .manual-page:nth-child(even) { border-left: 1px solid rgb(var(--line)); }
   .manual-page:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .range-day { grid-template: 'knob name today hours' auto / auto auto 1fr auto; }
+  .range-name, .range-hours { align-self: center; }
+}
+@media (min-width: 1024px) {
+  .range-day { padding-block: 0; justify-items: center; align-content: start; grid-template: 'knob' auto 'name' auto 'hours' auto 'today' auto / 1fr; }
+  .range-knob { margin-bottom: 0.75rem; }
+  .range-today { margin-top: 0.125rem; }
 }
 /* Point at a machine and it opens. */
 @media (hover: hover) {

@@ -21,7 +21,7 @@ export function Footer() {
         <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-6 text-[16px] sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.3fr]">
           <div>
             {address && (
-              <a href={mapsHref(address)} target="_blank" rel="noreferrer" className={`${link} max-w-[20rem] text-pretty break-words`}>
+              <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="block max-w-[20rem] text-pretty break-words py-[9px] underline decoration-on-primary/50 underline-offset-4 hover:decoration-on-primary">
                 {address}
                 <span className="sr-only"> (opens Google Maps in a new tab)</span>
               </a>
